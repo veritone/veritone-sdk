@@ -192,7 +192,7 @@ version 2 schemas</h1>
 <h2 id="version-2.3---november-20-2026">Version 2.3 - November 20,
 2026</h2>
 <ul>
-<li><strong>First-class embedding metadata.</strong> Three optional
+<li><strong>First-class embedding metadata.</strong> Four optional
 fields on each <code>embedding[]</code> item, beside
 <code>vector</code>, per the <a
 href="https://veritone.atlassian.net/wiki/spaces/ENG/pages/4787503125/Embedding+Space+Source+Tagging+for+Vector+Outputs">Embedding
@@ -212,14 +212,20 @@ are reserved.</li>
 <li><code>embeddingMediaType</code> — one of <code>video</code>,
 <code>audio</code>, <code>image</code>, <code>document</code>. Not a
 MIME type.</li>
+<li><code>embeddingSourceText</code> — non-empty string. The text the
+vector was computed from; replaces the temporary
+<code>embedding-source-text</code> tag. Omit it rather than sending it
+empty.</li>
 </ul></li>
 <li><code>additionalProperties: false</code> and <code>tags</code> are
 unchanged, and none of the new fields is required.</li>
 <li>added <code>examples/embedding_space-source-media.json</code> — new
 +ve example</li>
-<li>added <code>invalid-examples/embedding_media-type-mime.json</code>
-and <code>invalid-examples/embedding_empty-space.json</code> — new -ve
-examples</li>
+<li>added
+<code>invalid-examples/embedding_media-type-mime.json</code>,
+<code>invalid-examples/embedding_empty-space.json</code> and
+<code>invalid-examples/embedding_empty-source-text.json</code> — new
+-ve examples</li>
 <li>This change is additive only: all v2.2 documents remain valid.</li>
 </ul></li>
 </ul>

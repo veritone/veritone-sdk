@@ -1,7 +1,7 @@
 {
   "$schema": "https://get.aiware.com/schemas/v2/aion/schema.json",
   "$id": "https://get.aiware.com/schemas/v2.3/aion/examples/embedding_space-source-media.json",
-  "$comment": "Each embedding names the space it belongs to (only vectors in the same space may be compared), the facet of the asset it represents, and the kind of asset it came from. The vectors are truncated for brevity.",
+  "$comment": "Each embedding names the space it belongs to (only vectors in the same space may be compared), the facet of the asset it represents, the kind of asset it came from and, optionally, the text it was computed from. The vectors are truncated for brevity.",
   "embedding": [
     {
       "referenceId": "3f1c2b7a-8d4e-4a6f-9b2c-1e5d7a9c0b3f",
@@ -34,6 +34,7 @@
       "embeddingSpace": "nomic-embed-text-v2-768-l2",
       "embeddingContentSource": "summary",
       "embeddingMediaType": "document",
+      "embeddingSourceText": "The quarterly results beat expectations, driven by growth in the cloud segment.",
       "tags": [
         {
           "key": "language",

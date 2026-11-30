@@ -2,7 +2,7 @@
 
 ## Version 2.3 - November 20, 2026
 
-- **First-class embedding metadata.** Three optional fields on each `embedding[]` item, beside
+- **First-class embedding metadata.** Four optional fields on each `embedding[]` item, beside
   `vector`, per the
   [Embedding Space & Source Tagging spec](https://veritone.atlassian.net/wiki/spaces/ENG/pages/4787503125/Embedding+Space+Source+Tagging+for+Vector+Outputs)
   §3–§6.1.
@@ -13,10 +13,13 @@
     - `embeddingContentSource` — non-empty string. An open vocabulary, so no enum; the canonical
       values are listed in the description, and `scene_summary` and `tracklet` are reserved.
     - `embeddingMediaType` — one of `video`, `audio`, `image`, `document`. Not a MIME type.
+    - `embeddingSourceText` — non-empty string. The text the vector was computed from; replaces
+      the temporary `embedding-source-text` tag. Omit it rather than sending it empty.
   - `additionalProperties: false` and `tags` are unchanged, and none of the new fields is required.
   - added `examples/embedding_space-source-media.json` — new +ve example
-  - added `invalid-examples/embedding_media-type-mime.json` and
-    `invalid-examples/embedding_empty-space.json` — new -ve examples
+  - added `invalid-examples/embedding_media-type-mime.json`,
+    `invalid-examples/embedding_empty-space.json` and
+    `invalid-examples/embedding_empty-source-text.json` — new -ve examples
   - This change is additive only: all v2.2 documents remain valid.
 
 ## Version 2.2 - October 20, 2026

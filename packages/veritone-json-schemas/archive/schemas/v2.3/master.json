@@ -1412,6 +1412,14 @@
               "image",
               "document"
             ]
+          },
+          "embeddingSourceText": {
+            "description": "The text this embedding's vector was computed from, e.g. the transcript chunk or summary passage the engine embedded. Optional: omit it when the engine does not keep the text, rather than sending an empty string.",
+            "type": "string",
+            "minLength": 1,
+            "examples": [
+              "The quarterly results beat expectations, driven by growth in the cloud segment."
+            ]
           }
         },
         "additionalProperties": false
